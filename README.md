@@ -177,6 +177,13 @@ yarn notify     # Send Discord notifications for jobs scoring 7+
 yarn run-all
 ```
 
+> **Heads-up — the first run is big.** With an empty database, `yarn monitor` ingests
+> every matching job from the last 14 days across all companies in `config/companies.json`
+> at once (they're `seed: false` by default). `yarn score` then scores — and bills for —
+> that entire backlog, and `yarn notify` pushes every 7+ to Discord in one burst. To keep
+> the first batch manageable, set companies you don't want evaluated yet to `seed: true`
+> (ingested silently, never scored), or score incrementally with the skill flow below.
+
 > **Skip the API bill:** to score jobs without spending on `yarn score`, use the
 > `score-jobs` Claude Code skill instead (you act as the scoring engine in the CLI).
 > See [RUNBOOK.md](RUNBOOK.md) for the `monitor → score-jobs → notify` flow.

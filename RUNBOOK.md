@@ -35,6 +35,17 @@ Polls every board in `config/companies.json`, applies the keyword and staleness
 filters, prunes stale data, and inserts new postings into Turso. New scorable
 jobs land with `passed_filter = 1`, `is_seed = 0`, and `scored_at = NULL`.
 
+> ⚠️ **The first run is large.** On an empty database this isn't a trickle — it
+> pulls in *every* matching job from the last 14 days across all companies in
+> `config/companies.json` (~450), since they default to `seed: false`. So Step 2
+> will have hundreds of jobs to score and Step 3 will push every 7+ to Discord at
+> once. To keep it manageable: score **one company at a time** — `/score-jobs Stripe`
+> rather than a bare `/score-jobs` — and expect a busy first `yarn notify`. If you'd
+> rather skip the existing backlog entirely, set the companies you don't care about
+> yet to `seed: true` in `config/companies.json` *before* this first run; they'll be
+> ingested silently (`is_seed = 1`) and only genuinely new postings will surface
+> afterward.
+
 ## 2. Score with the skill (no API)
 
 In Claude Code, run from the repo root:
