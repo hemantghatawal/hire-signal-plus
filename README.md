@@ -177,6 +177,10 @@ yarn notify     # Send Discord notifications for jobs scoring 7+
 yarn run-all
 ```
 
+> **Skip the API bill:** to score jobs without spending on `yarn score`, use the
+> `score-jobs` Claude Code skill instead (you act as the scoring engine in the CLI).
+> See [RUNBOOK.md](RUNBOOK.md) for the `monitor → score-jobs → notify` flow.
+
 ### 7. Deploy to GitHub Actions
 
 Add these secrets to your repo (Settings → Secrets → Actions):
