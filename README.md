@@ -107,7 +107,13 @@ yarn install
 
 ### 2. Customize your scoring profile
 
-Edit [`profile/scoring-brief.md`](profile/scoring-brief.md) with your own details:
+Copy the example template and fill it in with your own details:
+
+```bash
+cp profile/scoring-brief.example.md profile/scoring-brief.md
+```
+
+Then edit `profile/scoring-brief.md`:
 
 - Role target (title, seniority, location preference)
 - Target comp range
@@ -115,7 +121,9 @@ Edit [`profile/scoring-brief.md`](profile/scoring-brief.md) with your own detail
 - Experience and domains
 - Preferences and anti-patterns
 
-The AI scorer uses this file as context when evaluating every job. Be specific — the more detail you provide, the more accurate scoring will be.
+The AI scorer uses this file as context when evaluating every job (`yarn score` fails if it's missing). Be specific — the more detail you provide, the more accurate scoring will be.
+
+> Note: the scoring rubric in [`src/score/claude.ts`](src/score/claude.ts) (the system prompt) also encodes some candidate-specific assumptions — e.g. which location scores a 10, the target comp band, and a frontend lean. Skim it and adjust those anchors to match your brief, otherwise jobs are scored against the original author's preferences.
 
 ### 3. Customize your companies and keywords
 
