@@ -1,5 +1,12 @@
 # Hire Signal Plus
 
+## On this Mac
+
+Double-click **Find Jobs.command** to refresh the listings and open the searchable report. To view the last result offline, open **data/jobs.html**. Search by company, title or location. Click a job title to apply on the employer site.
+
+The local launch uses SQLite and does not call Claude or Discord. Edit the comma-separated COMPANY_IDS in .env to change the company list. Removing that setting enables the full list. Greenhouse dates are last updates. Listings may close before the report expires.
+
+
 > Start with the [local setup plan](PLAN.md). Scheduling is disabled. The configured Claude model is retired. Run only `yarn monitor` until scoring is updated.
 Automated job board monitor that polls Greenhouse, Ashby, and Lever career pages, scores listings with Claude AI, and sends interactive Discord notifications for high-fit engineering roles. Runs autonomously on GitHub Actions with Turso as the cloud database.
 

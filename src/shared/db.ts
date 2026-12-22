@@ -1,5 +1,5 @@
-import Database from 'better-sqlite3';
-import { createClient, type Client } from '@libsql/client';
+import { DatabaseSync as Database } from 'node:sqlite';
+import { createClient, type Client } from '@libsql/client/web';
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import {
@@ -77,15 +77,15 @@ const SCORING_COLUMNS = [
   'archived_at TEXT',
 ];
 
-// ── LocalDatabase (better-sqlite3) ─────────────────────────────────────
+// ── LocalDatabase (node:sqlite) ─────────────────────────────────────
 
 class LocalDatabase implements DatabaseAdapter {
-  private db!: Database.Database;
+  private db!: Database;
 
   async init(): Promise<void> {
     mkdirSync(dirname(DB_PATH), { recursive: true });
     this.db = new Database(DB_PATH);
-    this.db.pragma('journal_mode = WAL');
+    this.db.exec('PRAGMA journal_mode = WAL');
     this.db.exec(CREATE_TABLE);
     this.db.exec(CREATE_INDEXES);
     this.runScoringMigration();
@@ -145,7 +145,7 @@ class LocalDatabase implements DatabaseAdapter {
        WHERE passed_filter = 1 AND is_seed = 0 AND scored_at IS NULL AND archived_at IS NULL
        LIMIT ?`,
       )
-      .all(limit) as JobRow[];
+      .all(limit) as unknown as JobRow[];
   }
 
   async saveJobScore(id: string, score: ScoreResult): Promise<void> {
@@ -176,7 +176,7 @@ class LocalDatabase implements DatabaseAdapter {
        WHERE overall_score >= 7 AND notified = 0 AND archived_at IS NULL
        ORDER BY company_name, overall_score DESC`,
       )
-      .all() as JobRow[];
+      .all() as unknown as JobRow[];
   }
 
   async markJobsNotified(ids: string[]): Promise<void> {
@@ -236,8 +236,8 @@ class LocalDatabase implements DatabaseAdapter {
       .run();
 
     return {
-      descriptionsNulled: nullResult.changes,
-      archived: archiveResult.changes,
+      descriptionsNulled: Number(nullResult.changes),
+      archived: Number(archiveResult.changes),
     };
   }
 

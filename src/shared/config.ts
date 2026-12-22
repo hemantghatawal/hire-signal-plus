@@ -13,7 +13,11 @@ export interface Company {
 
 const COMPANIES_PATH = resolve(import.meta.dirname ?? '.', '../../config/companies.json');
 
-export const COMPANIES: Company[] = JSON.parse(readFileSync(COMPANIES_PATH, 'utf-8'));
+const allCompanies: Company[] = JSON.parse(readFileSync(COMPANIES_PATH, 'utf-8'));
+const selected = process.env.COMPANY_IDS?.split(',').map((id) => id.trim());
+export const COMPANIES = selected
+  ? allCompanies.filter((c) => selected.includes(c.id))
+  : allCompanies;
 
 export const INCLUDE_KEYWORDS: string[] = [
   'software engineer',
