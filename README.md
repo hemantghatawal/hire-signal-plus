@@ -1,5 +1,6 @@
-# hire-signal
+# Hire Signal Plus
 
+> Start with the [local setup plan](PLAN.md). Scheduling is disabled. The configured Claude model is retired. Run only `yarn monitor` until scoring is updated.
 Automated job board monitor that polls Greenhouse, Ashby, and Lever career pages, scores listings with Claude AI, and sends interactive Discord notifications for high-fit engineering roles. Runs autonomously on GitHub Actions with Turso as the cloud database.
 
 ## Architecture
@@ -97,11 +98,11 @@ See [`config/companies.json`](config/companies.json) for the full list. Companie
 - [Node.js 24+](https://nodejs.org/) (managed via [Volta](https://volta.sh))
 - [Yarn 1.x](https://classic.yarnpkg.com/)
 
-### 1. Fork, clone, and install
+### 1. Clone, and install
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/hire-signal.git
-cd hire-signal
+git clone https://github.com/YOUR_USERNAME/hire-signal-plus.git
+cd hire-signal-plus
 yarn install
 ```
 
