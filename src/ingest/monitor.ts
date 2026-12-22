@@ -53,6 +53,13 @@ async function processCompany(company: Company, db: DatabaseAdapter): Promise<Co
       const id = `${company.source}_${company.id}_${listing.externalId}`;
 
       if (knownIds.has(id)) {
+        if (
+          process.env.REFRESH_DESCRIPTIONS === '1' &&
+          listing.description &&
+          passesFilter(listing.title) &&
+          isFreshEnough(listing.postedAt)
+        )
+          await db.updateJobDescription(id, listing.description);
         result.alreadySeen++;
         continue;
       }

@@ -276,3 +276,9 @@ yarn format
 | Discord Bot | $0 |
 | Claude API (Sonnet 4) | ~$10-30 |
 | **Total** | **~$10-30/month** |
+
+### Personalized Mac search
+
+The daily refresh runs at 8 AM local time through the user LaunchAgent local.hiresignalplus.daily. It runs while logged in and can catch up after sleep. The background runtime lives in ~/Library/Application Support/HireSignalPlus and shares data and profile/local.json with this checkout. Changes to code or COMPANY_IDS must also be copied to the background runtime. Logs are in ~/Library/Logs/HireSignalPlus.log and HireSignalPlus.error.log.
+
+The Mac launcher uses Apple Natural Language sentence embeddings, skills, title, location and experience to rank listings locally. Scores are ranking aids. The optional cloud scoring commands below are separate. Rebuild the local scorer with `swiftc -O scripts/embed.swift -o .local/bin/embed`.
